@@ -26,12 +26,24 @@ class Usuario:
 
 class Motocicleta:
     def __init__(self, placa, marca, modelo, kilometraje):
+        
+        if not placa.strip():
+            raise ValueError("La placa no puede estar vacía")
+
+        if kilometraje < 0:
+            raise ValueError("El kilometraje no puede ser negativo")
+
+        self.placa = placa
+        self.marca = marca
+        self.modelo = modelo
+        self.kilometraje = kilometraje
         self.placa = placa
         self.marca = marca
         self.modelo = modelo
         self.kilometraje = kilometraje
         self.historial_mantenimientos = []
         self.sensores = []
+        
 
     def actualizar_kilometraje(self, nuevo_kilometraje):
         if nuevo_kilometraje >= self.kilometraje:
