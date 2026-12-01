@@ -106,3 +106,10 @@ print("Nueva lectura:", sensor1.leer_dato())
 print("Usuario 1:", usuario1.nombre, "- motos:", len(usuario1.motocicletas))
 print("Usuario 2:", usuario2.nombre, "- motos:", len(usuario2.motocicletas))
 print("Historial moto 1:", len(moto1.consultar_historial()), "mantenimiento(s)")
+
+def validar_mantenimiento(km_actual, km_ultimo_mantenimiento, intervalo=3000):
+    """Indica si la moto necesita mantenimiento según el kilometraje."""
+    return (km_actual - km_ultimo_mantenimiento) >= intervalo
+
+
+print("¿Necesita mantenimiento?", validar_mantenimiento(8500, 5000))
