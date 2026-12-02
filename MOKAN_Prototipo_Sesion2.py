@@ -8,9 +8,16 @@
 
 class Usuario:
     def __init__(self, nombre, documento, correo, telefono):
-        self.nombre = nombre
-        self.documento = documento
-        self.correo = correo
+        if not nombre or not nombre.strip():
+            raise ValueError("El nombre no puede estar vacío")
+        if not documento or not documento.strip():
+            raise ValueError("El documento no puede estar vacío")
+        if not correo or "@" not in correo:
+            raise ValueError("El correo debe ser válido e incluir '@'")
+
+        self.nombre = nombre.strip()
+        self.documento = documento.strip()
+        self.correo = correo.strip()
         self.telefono = telefono
         self.motocicletas = []
 
